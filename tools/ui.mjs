@@ -427,12 +427,26 @@ if (!only || only === 'same') {
           ]);
           let got = null,
             told = '';
-          office.control.ask({ session: 'ph1', tool: 'Bash', input: { command: 'npm publish --tag <b>next</b>', description: 'Publish the package' } }, (d) => (got = d));
+          const review = 'Publish the package\n' + Array.from({ length: 40 }, (_, i) => `Review detail ${i + 1}`).join('\n');
+          office.control.ask({ session: 'ph1', tool: 'Bash', input: { command: 'npm publish --tag <b>next</b>', description: review } }, (d) => (got = d));
           office.control.wait('ph2', (x) => (told = x));
           await m.goto(url);
           await m.waitForSelector('.need button.main:not([disabled])');
           assert.equal(new URL(m.url()).hash, '');
           assert.match(await text(m, '#asks'), /shop-api needs you.*npm publish --tag <b>next<\/b>.*Publish the package/s);
+          const command = m.locator('.need pre').first(),
+            details = m.locator('.need pre').nth(1);
+          assert.equal(await command.getAttribute('tabindex'), '0');
+          assert.equal(await command.getAttribute('role'), 'region');
+          assert.equal(await command.getAttribute('aria-label'), 'Run this command?');
+          assert.equal(await details.getAttribute('tabindex'), '0');
+          assert.equal(await details.getAttribute('role'), 'region');
+          assert.equal(await details.getAttribute('aria-label'), 'What it says this does');
+          assert.equal(await details.textContent(), review);
+          await details.focus();
+          await m.keyboard.press('End');
+          await m.waitForFunction(() => { const e = document.activeElement; return e?.scrollTop > 0 && e.scrollTop >= e.scrollHeight - e.clientHeight - 2; });
+          await details.evaluate((e) => { e.scrollTop = 0; e.blur(); });
           await shot(m, 'phone-page');
           await m.click('.need button.main');
           await m.waitForSelector('.need', { state: 'detached' });

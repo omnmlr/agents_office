@@ -69,7 +69,14 @@ function question(a) {
       plan = a.tool === 'ExitPlanMode',
       why = el('input');
     box.append(el('p', '', title));
-    for (const [k, v] of parts) box.append(...[k && el('small', '', k), el('pre', '', v)].filter(Boolean));
+    for (const [k, v] of parts) {
+      if (k) box.append(el('small', '', k));
+      const p = el('pre', '', v);
+      p.tabIndex = 0;
+      p.setAttribute('role', 'region');
+      p.setAttribute('aria-label', k || title);
+      box.append(p);
+    }
     why.type = 'text';
     why.placeholder = plan ? 'What should change?' : 'Why not, or what to do instead';
     why.setAttribute('aria-label', why.placeholder);
