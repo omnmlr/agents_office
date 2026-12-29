@@ -72,7 +72,7 @@
 - Claude Code doesn't always report a permission question at once. When its own check decides by itself, there is no question to show.
 - If a session is killed, no goodbye arrives. The person shows "No news" after 10 minutes and leaves about an hour later.
 - A question answered with "no" clears when the session goes on, not at the click.
-- Answering from the page works for Claude Code only. The others are watched; you can answer them in the office's terminal if they run there.
+- Answering from the page works for Claude Code and OpenCode when you switch it on. The others are watched; you can answer them in the office's terminal if they run there.
 - A session that was open before `connect --control` needs a restart. A session can take a message only when its turn is over.
 - Cursor's CLI, Kilo, Cline, Goose, Amp, Crush and Aider aren't connected. Cursor's has hooks, but needs a login to try. All of them run in the office's terminal, without a person.
 - Qwen Code says nothing when it turns down a change by itself. The office ends that step when the next one starts.

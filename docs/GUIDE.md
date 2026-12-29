@@ -82,17 +82,18 @@ Time is counted while the office program runs, and kept for 100 days on this com
 
 ## Usage
 
-The bars in the corner show your 5-hour and weekly limits side by side for **Claude Code** and **Antigravity (`agy`)**. Click them for tokens by model and by session, for 5 hours, today or 7 days. Subscription work and API work are listed apart.
+The bars in the corner show the reported plan limits for **Claude Code**, **Codex** and **Antigravity (`agy`)**. Click them for tokens by model and by session, for 5 hours, today or 7 days. Subscription work and API work are listed apart.
 
-Claude Code limits appear after the first answer in a session on a Claude subscription, and Antigravity limits are polled automatically via `agy usage --json` when `agy` is installed. Tokens are counted from the moment you connect. If you run [LiteLLM](https://docs.litellm.ai) for your API work, the office can show its numbers too. See [docs/USAGE.md](USAGE.md).
+Claude Code limits appear after the first answer in a session on a Claude subscription. After `connect codex`, the office reads Codex limits and daily token totals from `codex app-server` when the account reports them. Antigravity limits are polled automatically via `agy usage --json` when `agy` is installed. Claude Code token counts start from when you connect. If you run [LiteLLM](https://docs.litellm.ai) for your API work, the office can show its numbers too. See [docs/USAGE.md](USAGE.md).
 
 ## Answer from the page
 
 Off until you switch it on, and for Claude Code and OpenCode. The others are answered in their terminal:
 
 ```bash
-node bin/office.mjs connect --control   # once, then restart the office and your open sessions
-node bin/office.mjs start               # prints a second link, ending in #key=…
+node bin/office.mjs connect --control          # Claude Code, if wanted
+node bin/office.mjs connect opencode --control # OpenCode, if wanted
+node bin/office.mjs start                      # restart the office and your open sessions; prints a second link, ending in #key=…
 ```
 
 Open that link. When somebody waves, click them: you see the whole command, file change, plan or question, and answer it there. Under it you can write to a session that has finished its turn. The question in the terminal stays open as well, and the first answer counts.
@@ -100,7 +101,7 @@ Open that link. When somebody waves, click them: you see the whole command, file
 - **Whoever has the link can let your agents run commands.** Don't share it. It changes at every start.
 - A message from the page reaches Claude marked as a notice from a hook, not as something you typed. Claude can act on it, but may not take it as your permission. Type important yeses in the terminal.
 - It can't type into a session while it works, or allow something for good. Only a session that runs in the office's terminal can be stopped from here.
-- Run `connect` without `--control` to take it back.
+- Run `connect` for the same tool without `--control` to take it back.
 
 ## From your phone
 
